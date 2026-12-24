@@ -1,6 +1,10 @@
 name: EPL VAR Autopilot
 
 on:
+  push:
+    branches: ["main"]
+    paths:
+      - "site/**"
   schedule:
     # Poll every 30 min during typical EPL full-time windows (UTC).
     # Sat/Sun: 14:00-23:30 UTC; Mon-Fri: 19:00-23:30 UTC (midweek & MNF/FNF).
@@ -33,6 +37,7 @@ concurrency:
 
 jobs:
   audit-and-publish:
+    if: ${{ github.event_name != 'push' }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -66,6 +71,10 @@ jobs:
           MAX_MATCHES_PER_RUN: ${{ vars.MAX_MATCHES_PER_RUN || '4' }}
           LOOKBACK_HOURS: ${{ vars.LOOKBACK_HOURS || '36' }}
         run: |
+          if [ "${{ inputs.dry_run }}" != "true" ] && [ -z "$GEMINI_API_KEY" ]; then
+            echo "GEMINI_API_KEY secret is not configured yet — skipping live audit cleanly."
+            exit 0
+          fi
           ARGS=""
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
           if [ -n "${{ inputs.date }}" ]; then ARGS="$ARGS --date ${{ inputs.date }}"; fi
@@ -87,7 +96,7 @@ jobs:
 
   deploy-pages:
     needs: audit-and-publish
-    if: ${{ inputs.dry_run != true && github.ref == 'refs/heads/main' }}
+    if: ${{ !cancelled() && (needs.audit-and-publish.result == 'success' || needs.audit-and-publish.result == 'skipped') && inputs.dry_run != true && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
