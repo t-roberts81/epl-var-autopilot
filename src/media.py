@@ -3,6 +3,7 @@ from __future__ import annotations
 import asyncio
 import json
 import math
+import re
 import subprocess
 import textwrap
 from pathlib import Path
@@ -255,11 +256,18 @@ async def _save_with_retry(
     raise RuntimeError(f"Failed to synthesize audio for: {out_path.name}")
 
 
+def normalize_for_tts(text: str) -> str:
+    """Fix tricky sports-broadcast pronunciations for TTS without altering captions."""
+    text = re.sub(r"\bmic['’]?d[\s-]+up\b", "Miked up", text, flags=re.I)
+    return text
+
+
 async def _synth_turns(turns: list[dict[str, str]], seg_dir: Path, settings: Settings) -> list[dict[str, Any]]:
     meta: list[dict[str, Any]] = []
     for idx, turn in enumerate(turns):
         spk = turn["speaker"]
         text = turn["text"]
+        spoken_text = normalize_for_tts(text)
         seg_path = seg_dir / f"turn_{idx:02d}_{spk.lower()}.mp3"
         if spk == "HOST":
             candidates = [
@@ -273,7 +281,7 @@ async def _synth_turns(turns: list[dict[str, str]], seg_dir: Path, settings: Set
                 ("en-GB-OliverNeural", "+0%", "+0Hz"),
                 ("en-US-RogerNeural", "+0%", "+0Hz"),
             ]
-        await _save_with_retry(text, candidates, seg_path)
+        await _save_with_retry(spoken_text, candidates, seg_path)
         dur = _ffprobe_duration(seg_path)
         meta.append({"idx": idx, "speaker": spk, "text": text, "path": str(seg_path), "duration": dur})
         await asyncio.sleep(0.35)

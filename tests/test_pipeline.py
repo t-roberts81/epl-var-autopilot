@@ -8,11 +8,18 @@ from pathlib import Path
 from src.analyzer import _clamp_tweet, _strip_code_fences, build_dry_run_analysis, normalize_analysis
 from src.diagrams import classify_diagram_kind, pick_primary_incident, save_incident_diagram_png
 from src.fixtures import MatchInfo, _parse_scoreboard_event
+from src.media import normalize_for_tts
 from src.research import _parse_rss_items
 from src.site_builder import rebuild_index, render_match_page
 
 
 class TestPipelineOffline(unittest.TestCase):
+    def test_normalize_for_tts_micd_up(self):
+        self.assertEqual(
+            normalize_for_tts("On Match Officials Mic'd Up, mic’d up, and mic'd-up!"),
+            "On Match Officials Miked up, Miked up, and Miked up!",
+        )
+
     def test_diagram_classification_and_png(self):
         self.assertEqual(classify_diagram_kind({"type": "Handball", "description": "Arm extended"}), "handball")
         self.assertEqual(classify_diagram_kind({"type": "Goal Check", "description": "Marginal offside SAOT"}), "offside")
