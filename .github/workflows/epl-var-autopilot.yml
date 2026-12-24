@@ -5,11 +5,6 @@ on:
     branches: ["main"]
     paths:
       - "site/**"
-  schedule:
-    # Poll every 30 min during typical EPL full-time windows (UTC).
-    # Sat/Sun: 14:00-23:30 UTC; Mon-Fri: 19:00-23:30 UTC (midweek & MNF/FNF).
-    - cron: "*/30 14-23 * * 6,0"
-    - cron: "*/30 19-23 * * 1-5"
   workflow_dispatch:
     inputs:
       date:
