@@ -27,6 +27,7 @@ def _bool(name: str, default: bool = False) -> bool:
 class Settings:
     gemini_api_key: str = os.getenv("GEMINI_API_KEY", "").strip()
     gemini_model: str = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").strip()
+    gemini_use_search_grounding: bool = _bool("GEMINI_USE_SEARCH_GROUNDING", False)
 
     enable_x_post: bool = _bool("ENABLE_X_POST", False)
     x_api_key: str = os.getenv("X_API_KEY", "").strip()

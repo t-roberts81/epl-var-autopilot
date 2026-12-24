@@ -61,6 +61,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
+          GEMINI_USE_SEARCH_GROUNDING: ${{ vars.GEMINI_USE_SEARCH_GROUNDING || 'false' }}
           ENABLE_X_POST: ${{ vars.ENABLE_X_POST || 'false' }}
           X_API_KEY: ${{ secrets.X_API_KEY }}
           X_API_SECRET: ${{ secrets.X_API_SECRET }}

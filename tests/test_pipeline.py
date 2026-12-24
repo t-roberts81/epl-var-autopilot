@@ -7,10 +7,27 @@ from pathlib import Path
 
 from src.analyzer import _clamp_tweet, _strip_code_fences, build_dry_run_analysis, normalize_analysis
 from src.fixtures import MatchInfo, _parse_scoreboard_event
+from src.research import _parse_rss_items
 from src.site_builder import rebuild_index, render_match_page
 
 
 class TestPipelineOffline(unittest.TestCase):
+    def test_parse_rss_items(self):
+        xml = """<?xml version="1.0" encoding="UTF-8"?>
+        <rss version="2.0"><channel>
+          <item>
+            <title>VAR error confirmed - BBC</title>
+            <link>https://example.com/var-error</link>
+            <pubDate>Tue, 15 Dec 2026 10:00:00 GMT</pubDate>
+            <source>BBC</source>
+            <description><![CDATA[<p>Howard Webb admitted a &quot;clear&quot; error.</p>]]></description>
+          </item>
+        </channel></rss>"""
+        items = _parse_rss_items(xml, limit=5)
+        self.assertEqual(len(items), 1)
+        self.assertEqual(items[0]["source"], "BBC")
+        self.assertIn('clear', items[0]["snippet"])
+
     def test_parse_scoreboard_event(self):
         sample = {
             "id": "401879999",

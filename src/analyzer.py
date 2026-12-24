@@ -66,7 +66,14 @@ def analyze_match(match: MatchInfo, settings: Settings) -> dict[str, Any]:
     )
 
     # Step 1: Grounded rules & precedent research
-    audit_prompt = f"""You are an elite EPL Rules & VAR Consistency Expert (KMI-panel standard).
+    # On free-tier Gemini keys (GEMINI_USE_SEARCH_GROUNDING=false), gather live match reports,
+    # Match Centre / KMI notes, and recent precedents via free Google News RSS + ESPN summary.
+    from .research import gather_free_match_research
+
+    audit_markdown = ""
+    sources: list[dict[str, str]] = []
+    if settings.gemini_use_search_grounding:
+        audit_prompt = f"""You are an elite EPL Rules & VAR Consistency Expert (KMI-panel standard).
 Use Google Search thoroughly to audit EVERY major VAR decision, goal check, penalty appeal, red card, or second-yellow incident from this completed Premier League match. If the match had zero controversial VAR interventions, verify the key goals/penalties/cards and note clearly that it was a clean/routine match — NEVER invent controversies.
 
 {match_brief}
@@ -84,17 +91,51 @@ Requirements:
 5. Assign a consistency label: Consistent | Inconsistent — Same Law Era | Divergent — Law Changed Since Precedent | Divergent — Competition Variant (EPL vs UEFA) | Grey Area / High-Bar Variance | No Major VAR Flashpoints.
 6. Never invent a precedent, minute, referee name, quote, or vote split. Mark unverified details explicitly.
 """
+        try:
+            grounded_resp = client.models.generate_content(
+                model=settings.gemini_model,
+                contents=audit_prompt,
+                config=types.GenerateContentConfig(
+                    temperature=0.2,
+                    tools=[types.Tool(google_search=types.GoogleSearch())],
+                ),
+            )
+            audit_markdown = (grounded_resp.text or "").strip()
+            sources = _extract_grounding_urls(grounded_resp)
+        except Exception as exc:
+            if "429" not in str(exc) and "RESOURCE_EXHAUSTED" not in str(exc):
+                raise
+            print("[WARN] Search grounding hit quota; falling back to free RSS + ESPN research.")
 
-    grounded_resp = client.models.generate_content(
-        model=settings.gemini_model,
-        contents=audit_prompt,
-        config=types.GenerateContentConfig(
-            temperature=0.2,
-            tools=[types.Tool(google_search=types.GoogleSearch())],
-        ),
-    )
-    audit_markdown = (grounded_resp.text or "").strip()
-    sources = _extract_grounding_urls(grounded_resp)
+    if not audit_markdown:
+        research_context, sources = gather_free_match_research(match)
+        free_prompt = f"""You are an elite EPL Rules & VAR Consistency Expert (KMI-panel standard).
+Using the LIVE match data, ESPN recap/commentary, and Google News RSS headlines provided below — plus the authoritative IFAB/EPL/UEFA reference rules — audit EVERY major VAR decision, goal check, penalty appeal, red card, or second-yellow incident from this completed Premier League match.
+If no VAR controversy appears in the provided sources, note clearly that it was a clean/routine match — NEVER invent incidents, quotes, referee names, or vote splits. Mark anything not explicitly verified in the sources as [unverified].
+
+{match_brief}
+
+LIVE RESEARCH CONTEXT (ESPN + Google News RSS):
+{research_context or "(No additional RSS snippets returned — stick strictly to ESPN key events above.)"}
+
+Authoritative rules reference (2026/27 baseline — note Pro Ref was renamed from PGMOL on 30 June 2026):
+{rules_text}
+
+Requirements:
+1. Identify up to 4 most significant incidents from the match.
+2. For each incident separate:
+   - Stage 1: On-Field Referee's Call (Correct / Incorrect / Subjective — Defensible)
+   - Stage 2: VAR Action (Correct / Incorrect — Missed Intervention / Incorrect — Over-Intervention / N/A)
+3. Cite exact IFAB Law #, Review Class (Factual / Subjective / Out of Scope), and EPL vs UEFA delta where relevant.
+4. Compare against any relevant precedents present in the research context or well-established landmark EPL/UEFA precedents (2019/20–present), clearly stating Law-Then vs Law-Now differences. Mark any uncertain details [unverified].
+5. Assign a consistency label: Consistent | Inconsistent — Same Law Era | Divergent — Law Changed Since Precedent | Divergent — Competition Variant (EPL vs UEFA) | Grey Area / High-Bar Variance | No Major VAR Flashpoints.
+"""
+        resp = client.models.generate_content(
+            model=settings.gemini_model,
+            contents=free_prompt,
+            config=types.GenerateContentConfig(temperature=0.2),
+        )
+        audit_markdown = (resp.text or "").strip()
 
     # Step 2: Structured JSON extraction + Tommy Smyth-inspired two-voice crosstalk script
     json_prompt = f"""Using ONLY the verified KMI audit report below (do NOT invent any new facts, stats, quotes, votes, or precedents), output a single valid JSON object with this exact schema:
