@@ -48,7 +48,7 @@ python3 -m src.run --dry-run --date 20261129 --max-matches 1
      - `GEMINI_API_KEY` *(required)*
      - `X_API_KEY`, `X_API_SECRET`, `X_ACCESS_TOKEN`, `X_ACCESS_TOKEN_SECRET` *(required to post on X — OAuth 1.0a with Read & Write permissions)*
    - **Variables** (optional):
-     - `GEMINI_MODEL` (default: `gemini-2.5-flash`)
+     - `GEMINI_MODEL` (default: `gemini-3.5-flash-lite`)
      - `ENABLE_X_POST` (`true` once X credentials & credits are funded)
      - `X_POST_LINK_IN_REPLY` (`true` to post your Pages link in a reply tweet — keeps the main video post URL-free)
      - `SITE_BASE_URL` (e.g. `https://<username>.github.io/<repo>`)
