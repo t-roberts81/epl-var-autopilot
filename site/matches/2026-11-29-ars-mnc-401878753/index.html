@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Arsenal 2–2 Manchester City — EPL VAR Audit</title>
+  <style>
+:root {
+  --bg: #0b101e;
+  --card: #141c33;
+  --border: #283659;
+  --text: #f2f5fa;
+  --muted: #9eb0d1;
+  --teal: #00e0b8;
+  --amber: #f59e0b;
+  --red: #ef4444;
+  --green: #22c55e;
+  --blue: #3b82f6;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+a { color: var(--teal); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 24px 16px 48px; }
+header { border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; }
+h1 { margin: 0; font-size: 1.55rem; }
+h2 { margin: 22px 0 10px; font-size: 1.15rem; }
+.sub { color: var(--muted); font-size: 0.9rem; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 24px; }
+.stat { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+.stat .num { font-size: 1.6rem; font-weight: 700; }
+.stat .lbl { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+.card-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: center; }
+.badge { display: inline-block; font-size: 0.72rem; font-family: ui-monospace, SFMono-Regular, monospace; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border); }
+.b-red { color: var(--red); border-color: var(--red); background: rgba(239,68,68,.12); }
+.b-amber { color: var(--amber); border-color: var(--amber); background: rgba(245,158,11,.12); }
+.b-green { color: var(--green); border-color: var(--green); background: rgba(34,197,94,.12); }
+.b-blue { color: var(--blue); border-color: var(--blue); background: rgba(59,130,246,.12); }
+video, audio { width: 100%; border-radius: 10px; background: #000; margin-top: 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; }
+.turn { padding: 8px 10px; border-left: 3px solid var(--border); margin-bottom: 8px; background: rgba(255,255,255,.02); border-radius: 6px; }
+.turn-host { border-color: #38bdf8; }
+.turn-comm { border-color: var(--amber); }
+.turn strong { font-family: ui-monospace, monospace; font-size: 0.78rem; margin-right: 6px; }
+pre.md { white-space: pre-wrap; font-family: ui-monospace, SFMono-Regular, monospace; font-size: 0.82rem; color: var(--muted); background: #0d1324; padding: 14px; border-radius: 10px; border: 1px solid var(--border); overflow-x: auto; }
+.table-wrap { overflow-x: auto; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <p><a href="../../index.html">&larr; Back to Archive</a></p>
+    <header>
+      <div>
+        <div class="sub">EPL 2026/27 • 2026-11-29 • Emirates Stadium</div>
+        <h1>Arsenal 2–2 Manchester City — Independent panel rules two major VAR errors favored Arsenal</h1>
+      </div>
+      <div>
+        <span class="badge b-red">Inconsistent — Same Law Era</span>
+        
+      </div>
+    </header>
+    <div class="card">
+      <div class="sub">Referee: <strong>Unknown</strong> &nbsp;|&nbsp; VAR: <strong>Unknown</strong> &nbsp;|&nbsp; Confidence: <strong>High</strong></div>
+      <p>The independent KMI panel determined that officials made two major errors in the second half, incorrectly allowing Jurriën Timber&#x27;s 83rd-minute equaliser despite a foul on the goalkeeper and denying Manchester City a late penalty for a handball by Viktor Gyökeres. Two first-half goals by Erling Haaland and Kai Havertz were correctly verified and stood.</p>
+      <p class='sub'><strong>EPL vs UEFA:</strong> Over in the Champions League, the late handball appeal would likely have been penalized immediately under UEFA&#x27;s stricter silhouette standard for arms blocking direct goal-bound headers.</p>
+    </div>
+    <div class="card"><h2>Two-Voice VAR Review Video</h2><video controls playsinline preload="metadata"><source src="review.mp4" type="video/mp4"></video><div class="sub" style="margin-top:8px">Audio-only MP3:</div><audio controls preload="metadata"><source src="commentary.mp3" type="audio/mpeg"></audio></div>
+    <div class='card'><h2>Key Match Incidents (Two-Stage KMI View)</h2><div class='table-wrap'><table><thead><tr><th>Min</th><th>Incident</th><th>Law</th><th>On-Field</th><th>VAR</th></tr></thead><tbody><tr><td>83&#x27;</td><td><strong>Goal Check</strong><br><span class='sub'>Jurriën Timber scored after Donnarumma was impeded at a corner.</span></td><td>Law 12 — Fouls and Misconduct</td><td><span class='badge b-red'>Incorrect</span></td><td><span class='badge b-red'>Incorrect — Missed Intervention</span></td></tr><tr><td>90&#x27;+</td><td><strong>Penalty</strong><br><span class='sub'>Late handball appeal against Viktor Gyökeres blocking a header.</span></td><td>Law 12 — Handling the Ball</td><td><span class='badge b-red'>Incorrect</span></td><td><span class='badge b-red'>Incorrect — Missed Intervention</span></td></tr><tr><td>34&#x27;</td><td><strong>Goal Check</strong><br><span class='sub'>Erling Haaland scored the opening goal, checked via SAOT.</span></td><td>Law 11 — Offside</td><td><span class='badge b-green'>Correct</span></td><td><span class='badge b-blue'>N/A</span></td></tr><tr><td>40&#x27;</td><td><strong>Goal Check</strong><br><span class='sub'>Kai Havertz headed home an equalising goal.</span></td><td>Law 11 — Offside</td><td><span class='badge b-green'>Correct</span></td><td><span class='badge b-blue'>N/A</span></td></tr></tbody></table></div></div>
+    <div class='card'><h2>Comparable Historical Precedents (2019/20–Present)</h2><div class='table-wrap'><table><thead><tr><th>Match</th><th>Law Era</th><th>Comparison</th><th>Outcome</th></tr></thead><tbody><tr><td><strong>Standard EPL Matchday v Historical Baseline</strong></td><td>2026/27 (Same Era)</td><td>Comparison against standard Pro Ref high bar for subjective goalkeeper blocks and handballs</td><td>Panel deemed clear threshold met despite domestic protocol</td></tr></tbody></table></div></div>
+    <div class="card"><h2>Two-Voice Booth Script</h2><div class='turn turn-host'><strong>HOST</strong>Welcome back to the VAR review desk. Let us examine the major officiating talking points from the two-two draw between Arsenal and Manchester City.</div><div class='turn turn-comm'><strong>COMMENTATOR</strong>Listen to me now, the referee on the grass missed it in real time through a forest of bodies, but the fella sitting in the quiet room with twenty screens? No excuse on God&#x27;s green earth for missing that foul on Donnarumma before Timber put it in the back of the auld onion bag.</div><div class='turn turn-host'><strong>HOST</strong>And what about that dramatic late penalty appeal in the ninetieth minute when the ball struck Viktor Gyökeres on the arm?</div><div class='turn turn-comm'><strong>COMMENTATOR</strong>Come off it! He has made himself twice as wide as he has any right to be, sticking that arm out on a goal-bound header. Over in the Champions League, they would have pointed to the spot before the ball even stopped rolling.</div><div class='turn turn-host'><strong>HOST</strong>The independent panel certainly agreed, classifying both incidents as missed interventions by the video assistant referee.</div><div class='turn turn-comm'><strong>COMMENTATOR</strong>Open and shut, no doubt about it. You don&#x27;t need a degree in physics to see that one.</div></div>
+    <div class="card"><h2>Full KMI-Style Audit Notes</h2><pre class="md">Based on the LIVE match data, ESPN recap and commentary, and authoritative Google News RSS headlines, here is the elite KMI-panel standard VAR consistency and rules audit for **Arsenal 2–2 Manchester City** (Played 29 November 2026 at the Emirates Stadium).
+
+---
+
+### Match Overview &amp; Verdict
+As noted by the Independent KMI Panel (and corroborated by ESPN and national sports reports), this high-octane 2–2 draw featured **two significant referee/VAR errors**—both incorrectly favoring Arsenal in the second half. 
+
+---
+
+### Incident Audits
+
+#### Incident 1: Jurriën Timber&#x27;s 83rd-Minute Equaliser (Potential Foul on Donnarumma / Offside Check)
+* **Match Context:** In the 83rd minute, Manchester City goalkeeper Gianluigi Donnarumma flapped at an in-swinging corner, missed the ball entirely, and the ball bounced off Arsenal defender Jurriën Timber and into the net. The goal survived a lengthy VAR check for a possible foul on Donnarumma or an offside.
+* **Independent KMI Panel Finding:** The KMI panel ruled that **officials were wrong to allow the Arsenal equaliser**, finding that a foul should have been called on the play.
+
+* **Stage 1: On-Field Referee&#x27;s Call**
+  * **Classification:** Incorrect (missed foul / defensive shielding infringement inside the 6-yard box).
+  * **Analysis:** The referee on the field allowed the goal to stand initially, missing the illegal contact or impediment on goalkeeper Gianluigi Donnarumma as he attempted to claim the in-swinging corner.
+
+* **Stage 2: VAR Action**
+  * **Classification:** Incorrect — Missed Intervention.
+  * **Review Class:** Subjective (Goal Review: Attacking Phase of Play — Foul / Goalkeeper Impediment).
+  * **IFAB Law Reference:** **Law 12 (Fouls and Misconduct)** &amp; **PL 2026/27 Point of Emphasis on Blocking/Contact on Goalkeepers**. Under Law 12, an attacking player who makes physical contact that unlawfully impedes a goalkeeper within their own goal area (or 6-yard box) without making a legitimate play for the ball must be penalised.
+  * **EPL vs UEFA Delta:** UEFA and continental competitions traditionally enforce an even stricter standard of protection for goalkeepers inside the 6-yard box during set pieces. However, under standard Premier League Pro Ref guidance for 2026/27, explicit points of emphasis require VAR to intervene when an attacker clearly obstructs or fouls the keeper with no intent to play the ball. The failure of VAR to recommend an On-Field Review (OFR) for the foul constituted a missed intervention.
+
+* **Precedent &amp; Law-Evolution Context:**
+  * *Law-Now (2026/27):* Strict Pro Ref emphasis on protecting goalkeepers from illegal blocks and non-playing contact during set pieces.
+  * *Comparison:* Compared against historical KMI rulings where soft contact on keepers is often protected by &quot;Referee&#x27;s Call,&quot; the panel explicitly deemed this instance a clear and obvious error that crossed the threshold.
+
+---
+
+#### Incident 2: Late Penalty Appeal for Handball Against Viktor Gyökeres (90&#x27;+ / Final Minute)
+* **Match Context:** In the final minute of the match, Manchester City launched a dangerous attack resulting in a goal-bound header from Josko Gvardiol. The ball struck Arsenal substitute Viktor Gyökeres on the arm as he blocked the effort. City players and staff reacted with extreme fury, leading to a club post-match statement. 
+* **Independent KMI Panel Finding:** The KMI panel ruled that **officials were wrong to deny Manchester City a penalty**, determining that Gyökeres&#x27; arm position warranted a spot-kick.
+
+* **Stage 1: On-Field Referee&#x27;s Call**
+  * **Classification:** Incorrect.
+  * **Analysis:** The referee let play continue on-field, judging that Gyökeres&#x27; arms were out in front of his body in a &quot;natural position.&quot;
+
+* **Stage 2: VAR Action**
+  * **Classification:** Incorrect — Missed Intervention.
+  * **Review Class:** Subjective (Penalty / No Penalty — Handball).
+  * **IFAB Law Reference:** **Law 12 (Handball)**. Under Law 12, an offence occurs if a player makes their body unnaturally bigger, creating a silhouette where the arm&#x27;s position is *not* a justifiable consequence of the player&#x27;s body movement for that specific situation, thereby taking a risk.
+  * **EPL vs UEFA Delta:** This is a classic battleground between EPL and UEFA interpretations. In the Premier League, the &quot;less is more&quot; protocol and &quot;Referee&#x27;s Call&quot; heavily protect defenders from harsh handball sanctions (e.g., protecting supporting arms, close proximity, or natural bracing). Conversely, in UEFA (Champions League), an arm outstretched blocking a direct, goal-bound header is almost automatically penalized under a stricter silhouette standard. The KMI panel, however, ruled that even under domestic standards, the intervention threshold was met because the arm block directly denied a goal-bound effort in an unnatural posture.
+
+* **Precedent &amp; Law-Evolution Context:**
+  * *Law-Now (2026/27 EPL Baseline):* Pro Ref maintains a high bar (&quot;Referee&#x27;s Call&quot;), aiming to avoid penalizing instinctive blocks. 
+  * *Comparison:* Unlike routine deflections where &quot;less is more&quot; applies, blocking a goal-bound header with an arm positioned away from the body sits on the razor&#x27;s edge of the &quot;unnaturally bigger&quot; clause, leading the KMI panel to categorize the non-award as an error.
+
+---
+
+#### Incident 3: Erling Haaland&#x27;s Opening Goal (34&#x27;)
+* **Match Context:** Erling Haaland opened the scoring for Manchester City in the 34th minute with a right-footed shot from the centre of the box, assisted by Josko Gvardiol.
+* **Stage 1: On-Field Referee&#x27;s Call**
+  * **Classification:** Correct.
+* **Stage 2: VAR Action**
+  * **Classification:** N/A (Routine Goal Check).
+  * **Review Class:** Factual / Subjective (APP Check for Offside / Build-up).
+  * **IFAB Law Reference:** **Law 11 (Offside) &amp; Law 12**.
+  * **Analysis:** The buildup was reviewed via Semi-Automated Offside Technology (SAOT), confirming Haaland and Gvardiol were onside. No fouls occurred in the Attacking Phase of Play (APP). Goal correctly validated.
+
+---
+
+#### Incident 4: Kai Havertz&#x27;s Equalising Goal (40&#x27;)
+* **Match Context:** Kai Havertz headed home from very close range in the 40th minute, assisted by a headed pass from Mikel Merino.
+* **Stage 1: On-Field Referee&#x27;s Call**
+  * **Classification:** Correct.
+* **Stage 2: VAR Action**
+  * **Classification:** N/A (Routine Goal Check).
+  * **Review Class:** Factual / Subjective (APP Check).
+  * **IFAB Law Reference:** **Law 11 &amp; Law 12**.
+  * **Analysis:** Checked for potential offside against Havertz or Merino during the headed setup. SAOT and optical replays verified clean positioning and legal aerial challenge. Goal correctly stood.
+
+---
+
+### Consistency Matrix Summary
+
+| Incident | Stage 1 (Referee) | Stage 2 (VAR) | KMI Panel Consensus | Consistency Label |
+| :--- | :--- | :--- | :--- | :--- |
+| **1. Timber Goal (83&#x27;)** | Incorrect | Incorrect (Missed) | Wrong to allow goal | **Inconsistent — Same Law Era** |
+| **2. Gyökeres Handball (90&#x27;+)** | Incorrect | Incorrect (Missed) | Wrong to deny penalty | **Divergent — Competition Variant (EPL vs UEFA silhouette tension)** |
+| **3. Haaland Goal (34&#x27;)** | Correct | N/A (Clean check) | Correct | **Consistent** |
+| **4. Havertz Goal (40&#x27;)** | Correct | N/A (Clean check) | Correct | **Consistent** |</pre></div>
+    <div class='card'><h2>Verified Sources</h2><ul><li><a href='https://news.google.com/rss/articles/CBMiigFBVV95cUxQM2VESzhfa3J5VlBLbkU0elEtWXZiakhrWVh4MUF0cVowWjVDYzdnV1VTY3B4ZWVLaGVvMkZkSXR1WENUWVFWcDRyekRyN0NzbHpSZ0JxRVZoeE5DanFoUkVEa0FNMDhHRE1xQWJ0NGp4b1Y1OHpsTE54cHNhV0R3dUhyU3ladnhDRGc?oc=5' target='_blank' rel='noopener'>MW16 VAR decisions explained: Why Alysson&#x27;s red card was overturned - Premier League</a></li><li><a href='https://news.google.com/rss/articles/CBMikgFBVV95cUxNMDdla2ZJcUVxT2huS1ZJZnRxbWp6YzFnVi0ySXlmSnBwc0l5Q0c2WU9xcExmbEN4WUpySloyejZhOTBCX0NZOWF3T2dwT083RklTTXRLY2hmRVpuelc1azBMNGh1YWQ4amp6SFNEZG5hVHJpeHVZZmM1ejVnSjdNMlN0ME5QYmpDYmZUX3dWQkh6QQ?oc=5' target='_blank' rel='noopener'>Club statement on Arsenal game - Manchester City FC</a></li><li><a href='https://news.google.com/rss/articles/CBMiogFBVV95cUxNOWJkQ2FtdVk1NC15SmYwRUU0cVRzdEt2SWF1QnExRDlKSGhYRi1yZW8yLXUxbTQtSk0tWTNJSWlZZWRIT0ZiaVpFam5WMzIxUHJiNWRHVTNwSU8wZlVmWUI5aktnUFlHNTlJUC0tNDc4dEVYd3VGSEpKeFpSTW1xaDNqNW9JNlI0dE5GZzYtcGxRYmVOT2ViR3k4ZnFudnEzWmc?oc=5' target='_blank' rel='noopener'>Timber earns Arsenal dramatic draw with Manchester City before late VAR controversy - The Guardian</a></li><li><a href='https://news.google.com/rss/articles/CBMiggFBVV95cUxQMGs1Uk5YcDlkY1N4Mlo2bGVIUHFOV1llN2w1Mk1TTVNBVWt6TGU1endaMll3enlseVNjemhxWGZVazY0cFp4cF9Hc05wZEFIeENxUV94VE1ILWQ1d1RNTXE3V0F3TEJUdFFXeHViYUNOVHFCT2gtX2dRcVJHeGtER2VB?oc=5' target='_blank' rel='noopener'>Report: Arsenal 2-2 Manchester City - Arsenal.com</a></li><li><a href='https://news.google.com/rss/articles/CBMiaEFVX3lxTE1oWG44ZmJXZnpwVzktUVVKWGpMMXJMaVdfLTBuV1MwUkd0VUcyX1ZRWFhNc1FmNU8zQVZFTmFpM3h5amxHZVFoeGoxbFNIeHh2dGdxMmpwLXVKcnoyYmVtNzNsbjRyeW1r?oc=5' target='_blank' rel='noopener'>Arsenal equaliser v Man City among VAR errors - panel - BBC</a></li><li><a href='https://news.google.com/rss/articles/CBMiigFBVV95cUxQbzJsZE0wU2hqZnNta1F0Z01icURZc1h6YWRON2dza2tvU3NCWjl2ZGtMZTJsLXN0SmtPWmhtU0R5bTFBSnJuMHlGUVFmeEVoVHlOV1FFY3FGWVVHNDdoVVdqV19CdGJDTWpSdXRMdlhOVFJRR1hrY1Z4aFhuZnpQTWo3cmZpVWdUNmc?oc=5' target='_blank' rel='noopener'>Arsenal vs Man Utd: Who is the referee? Premier League match officials confirmed - Yahoo Sports</a></li><li><a href='https://news.google.com/rss/articles/CBMipgFBVV95cUxQMmlNallKSUlaRzQ5VG8zVEVuelZ3UjFITUlsTHFNZngyd1NRNjJmdjF1Y0YtQUxEM29rT2J1QktidzdRNm1CZmVTeTlEeUY5Y0psWDVBR2JEZWQ1LWVZeWRiMlRZWGFQVm5hMTR5dmFUNF9pRTFNWTJCamtsaHE4ZmdMYlpnUHQxbnF0dVFhZWhZam5HcmlCb3RLNHdqcTBYbHVTb09n?oc=5' target='_blank' rel='noopener'>Officials wrong to allow Arsenal equaliser and deny Manchester City a penalty – KMI Panel - The Athletic - The New York Times</a></li><li><a href='https://news.google.com/rss/articles/CBMibkFVX3lxTE1oSVJ3QWVEVUxiVVlsTkhFZlR2U3lXM3FrV0tMNFByRW9kamNjRmJDNDRZemd6eXV6cFZXVFlyYjdhNm9ZTjNhbGRDVVBCU2wwRXFvd0pNU0xtNC0xNWo3cm52anZaVTdCYlFURVdB?oc=5' target='_blank' rel='noopener'>KMI Panel find 2 errors from 10 ref calls in Arsenal-City clash - Daily Cannon</a></li><li><a href='https://news.google.com/rss/articles/CBMiuwFBVV95cUxPdGFaRlVWV3p5S3VmZ1BHMDdKVHhUc2dGTkNkdGY2UkpiY1YwX05DRG5XRFl1YVJzY2RjLTFnamJPVjZnUnFUeG1EMnFxX0stZFV5RW5QaWxsSnVXa2lNaWNHcFFMX2RvdU1iaDlLam9KU1hGRXRMQjVGRFM3QjRDRjkwRWN0YkEyVmctUlduUFQ1UFlnMEhnY01EeHNTWXJLN3dsVEVhVmcxTDhlamNVb3VwNWVHMEhjSlhF?oc=5' target='_blank' rel='noopener'>MW12 VAR decisions explained: Why Gyokeres handball was not awarded - Premier League</a></li><li><a href='https://news.google.com/rss/articles/CBMikAFBVV95cUxPQ0t2SjdmbGRseFYwNmU5akFlNXdTUHBUeHZya1l3LTE0WnN1RUR5TlFQampGRHVkRkY1RDVINVNLQ3h0Uzd0ZDNKNlhWVjlSU25qMjA1eHcwMTFCN2ZCY3U5d1RVTDNRSkhXMEIyLW9lenl4TWNKNEZuRE5tTVlBcXA2SXB4QWM5N1BXLUZLVUs?oc=5' target='_blank' rel='noopener'>Arsenal 2-2 Manchester City Stats: Maresca’s Men Denied Last-Gasp Penalty Amid VAR Drama - Opta Analyst</a></li><li><a href='https://news.google.com/rss/articles/CBMiT0FVX3lxTE5JVDYyaVgtZlo1Wjd5anBDalFrckVONkRjb1E3cExoYjhjQ3lhRzBEbVYyVWhEd09OLXVzZ0ZyRC1xU3dLeXF1b0gxZTYyX0k?oc=5' target='_blank' rel='noopener'>KMI panel says Arsenal were wrongly favoured twice against Manchester City - 懂球帝</a></li><li><a href='https://news.google.com/rss/articles/CBMi9gFBVV95cUxOSVdpbEROM2FpUkxsdXk5dUllZlVWVHNnMDhMcE9fazg2TnpxalBBY0tXT3ZELVgtXzlCZFJ4dm1FU3RRMlB2RUFEdGgzcTRPN1cyV0ZTNEx2bXVyY0dueE1pazBwZExQSEk0NVZ4TEFEdkpTY2NFX2xtWEttMWxtVnRqeVdsUjVudGdES2RwemJzd3V3V1BmZTRHT2ZFanhKSEs2UkhLLXFuWGRsN3JrY2wybnBfeHFwOU1YYVA5OVNzcEg1Q0hYZmdNSGlmVUlRU2dNTVJ4OE5pY29qNjFiX1RoMHlTVUtsZnVKaUo0Tmp4X2ZPZmc?oc=5' target='_blank' rel='noopener'>Premier League Table Without VAR Errors Gameweek 12: Arsenal twice let off the hook in Man City stalemate - LiveScore</a></li></ul></div>
+    <p class="sub">Automated analysis grounded with Gemini Google Search. Commentary persona is inspired by Tommy Smyth's broadcast style (synthesized via edge-tts).</p>
+  </div>
+</body>
+</html>
