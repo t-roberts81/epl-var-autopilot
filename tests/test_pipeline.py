@@ -6,12 +6,39 @@ import unittest
 from pathlib import Path
 
 from src.analyzer import _clamp_tweet, _strip_code_fences, build_dry_run_analysis, normalize_analysis
+from src.diagrams import classify_diagram_kind, pick_primary_incident, save_incident_diagram_png
 from src.fixtures import MatchInfo, _parse_scoreboard_event
 from src.research import _parse_rss_items
 from src.site_builder import rebuild_index, render_match_page
 
 
 class TestPipelineOffline(unittest.TestCase):
+    def test_diagram_classification_and_png(self):
+        self.assertEqual(classify_diagram_kind({"type": "Handball", "description": "Arm extended"}), "handball")
+        self.assertEqual(classify_diagram_kind({"type": "Goal Check", "description": "Marginal offside SAOT"}), "offside")
+        self.assertEqual(classify_diagram_kind({"type": "2nd Yellow", "description": "Dismissal review"}), "card")
+        self.assertEqual(classify_diagram_kind({"type": "Penalty", "description": "Foul on keeper"}), "penalty")
+        self.assertEqual(classify_diagram_kind(None), "overview")
+
+        sample = {
+            "home_abbr": "ARS",
+            "away_abbr": "MCI",
+            "home_score": 2,
+            "away_score": 2,
+            "overall_consistency": "Inconsistent — Same Law Era",
+            "incidents": [
+                {"minute": "83'", "type": "Goal Check", "description": "Routine", "on_field_verdict": "Correct", "var_verdict": "Correct"},
+                {"minute": "90+6'", "type": "Handball", "description": "Extended right arm", "on_field_verdict": "Incorrect", "var_verdict": "Incorrect — Missed Intervention"},
+            ],
+        }
+        primary = pick_primary_incident(sample)
+        self.assertEqual(primary["minute"], "90+6'")
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "incident_diagram.png"
+            kind = save_incident_diagram_png(sample, out)
+            self.assertEqual(kind, "handball")
+            self.assertTrue(out.exists() and out.stat().st_size > 5000)
+
     def test_parse_rss_items(self):
         xml = """<?xml version="1.0" encoding="UTF-8"?>
         <rss version="2.0"><channel>

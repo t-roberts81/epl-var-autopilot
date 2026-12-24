@@ -72,6 +72,15 @@ def render_match_page(analysis: dict[str, Any], match_dir: Path, x_result: dict[
     match_dir.mkdir(parents=True, exist_ok=True)
     video_exists = (match_dir / "review.mp4").exists()
     audio_exists = (match_dir / "commentary.mp3").exists()
+    diagram_exists = (match_dir / "incident_diagram.png").exists()
+
+    diagram_html = (
+        '<div class="card"><h2>Tactical Incident Diagram</h2>'
+        '<img src="incident_diagram.png" alt="Tactical VAR Incident Diagram" '
+        'style="width:100%;border-radius:10px;border:1px solid var(--border);display:block;margin-top:8px" /></div>'
+        if diagram_exists
+        else ""
+    )
 
     media_html = ""
     if video_exists:
@@ -81,6 +90,7 @@ def render_match_page(analysis: dict[str, Any], match_dir: Path, x_result: dict[
         media_html += "</div>"
     elif audio_exists:
         media_html += '<div class="card"><h2>Two-Voice Commentary Audio</h2><audio controls preload="metadata"><source src="commentary.mp3" type="audio/mpeg"></audio></div>'
+    media_html += diagram_html
 
     inc_rows = ""
     for inc in analysis.get("incidents") or []:

@@ -12,6 +12,7 @@ import edge_tts
 from PIL import Image, ImageDraw, ImageFont
 
 from .config import Settings
+from .diagrams import draw_incident_panel, save_incident_diagram_png
 
 W, H = 960, 540
 FPS = 12
@@ -146,10 +147,12 @@ def _scene_for_turn(idx: int, total: int, data: dict[str, Any]) -> str:
         return "intro"
     if idx == total - 1:
         return "verdict"
+    if idx == 1 or (total >= 8 and idx == 2):
+        return "diagram"
     ratio = idx / max(1, total - 1)
-    if ratio < 0.45 and data.get("incidents"):
+    if ratio < 0.55 and data.get("incidents"):
         return "incidents"
-    if ratio < 0.78 and data.get("precedents"):
+    if ratio < 0.80 and data.get("precedents"):
         return "precedents"
     return "verdict"
 
@@ -157,6 +160,10 @@ def _scene_for_turn(idx: int, total: int, data: dict[str, Any]) -> str:
 def _draw_scene(img: Image.Image, scene: str, data: dict[str, Any]):
     draw = ImageDraw.Draw(img)
     _header(draw, data)
+
+    if scene == "diagram":
+        draw_incident_panel(img, data, box=(28, 76, 932, 372))
+        return
 
     if scene == "intro":
         _rounded(draw, (28, 82, 932, 368), radius=14)
@@ -483,6 +490,8 @@ def generate_match_media(data: dict[str, Any], out_dir: Path, settings: Settings
     meta = asyncio.run(_synth_turns(data["commentary_turns"], seg_dir, settings))
     audio_path = out_dir / "commentary.mp3"
     video_path = out_dir / "review.mp4"
+    diagram_path = out_dir / "incident_diagram.png"
+    diagram_kind = save_incident_diagram_png(data, diagram_path)
     total_dur = _concat_audio(meta, audio_path)
     _render_video(meta, data, audio_path, total_dur, video_path)
 
@@ -507,6 +516,8 @@ def generate_match_media(data: dict[str, Any], out_dir: Path, settings: Settings
     return {
         "audio_file": "commentary.mp3",
         "video_file": "review.mp4",
+        "diagram_file": "incident_diagram.png",
+        "diagram_kind": diagram_kind,
         "duration_sec": round(total_dur, 2),
         "video_mb": round(video_path.stat().st_size / 1e6, 2),
     }

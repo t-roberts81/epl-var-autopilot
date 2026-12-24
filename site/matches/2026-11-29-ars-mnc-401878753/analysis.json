@@ -146,7 +146,9 @@
     "audio_file": "commentary.mp3",
     "video_file": "review.mp4",
     "duration_sec": 60.91,
-    "video_mb": 1.59
+    "video_mb": 1.58,
+    "diagram_file": "incident_diagram.png",
+    "diagram_kind": "handball"
   },
   "x_post": {
     "posted": false,
