@@ -1,0 +1,66 @@
+from __future__ import annotations
+
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from src.analyzer import _clamp_tweet, _strip_code_fences, build_dry_run_analysis, normalize_analysis
+from src.fixtures import MatchInfo, _parse_scoreboard_event
+from src.site_builder import rebuild_index, render_match_page
+
+
+class TestPipelineOffline(unittest.TestCase):
+    def test_parse_scoreboard_event(self):
+        sample = {
+            "id": "401879999",
+            "date": "2026-11-29T16:30Z",
+            "competitions": [
+                {
+                    "status": {"type": {"name": "STATUS_FULL_TIME"}},
+                    "venue": {"fullName": "Emirates Stadium"},
+                    "competitors": [
+                        {"homeAway": "home", "score": "2", "team": {"displayName": "Arsenal", "abbreviation": "ARS"}},
+                        {"homeAway": "away", "score": "2", "team": {"displayName": "Manchester City", "abbreviation": "MCI"}},
+                    ],
+                }
+            ],
+        }
+        m = _parse_scoreboard_event(sample)
+        self.assertIsNotNone(m)
+        assert m is not None
+        self.assertEqual(m.title, "Arsenal 2–2 Manchester City")
+        self.assertEqual(m.season, "2026/27")
+        self.assertEqual(m.status, "STATUS_FULL_TIME")
+        self.assertEqual(m.slug, "2026-11-29-ars-mci-401879999")
+
+    def test_strip_code_fences_and_clamp(self):
+        raw = '```json\n{"ok": true}\n```'
+        self.assertEqual(json.loads(_strip_code_fences(raw)), {"ok": True})
+        long_tweet = "A" * 350
+        self.assertLessEqual(len(_clamp_tweet(long_tweet, 275)), 275)
+
+    def test_normalize_analysis_defaults(self):
+        m = MatchInfo("123", "2026-12-20T15:00Z", "Leeds United", "Fulham", "LEE", "FUL", 1, 0, "STATUS_FULL_TIME", "Elland Road", "", "2026/27")
+        out = normalize_analysis({}, m, "Report body", [])
+        self.assertEqual(out["match_title"], "Leeds United 1–0 Fulham")
+        self.assertGreaterEqual(len(out["commentary_turns"]), 2)
+        self.assertLessEqual(len(out["tweet_text"]), 275)
+
+    def test_site_builder_renders_index_and_match(self):
+        m = MatchInfo("999", "2026-12-20T15:00Z", "Arsenal", "Chelsea", "ARS", "CHE", 2, 1, "STATUS_FULL_TIME", "Emirates Stadium", "John Brooks", "2026/27")
+        analysis = build_dry_run_analysis(m)
+        with tempfile.TemporaryDirectory() as tmp:
+            site = Path(tmp) / "site"
+            matches = site / "matches"
+            mdir = matches / m.slug
+            mdir.mkdir(parents=True)
+            (mdir / "analysis.json").write_text(json.dumps(analysis), encoding="utf-8")
+            page = render_match_page(analysis, mdir)
+            idx = rebuild_index(site, matches)
+            self.assertIn("Arsenal 2–1 Chelsea", page.read_text(encoding="utf-8"))
+            self.assertIn("Matches Audited", idx.read_text(encoding="utf-8"))
+
+
+if __name__ == "__main__":
+    unittest.main()

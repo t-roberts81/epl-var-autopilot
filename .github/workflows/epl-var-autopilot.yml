@@ -1,0 +1,102 @@
+name: EPL VAR Autopilot
+
+on:
+  schedule:
+    # Poll every 30 min during typical EPL full-time windows (UTC).
+    # Sat/Sun: 14:00-23:30 UTC; Mon-Fri: 19:00-23:30 UTC (midweek & MNF/FNF).
+    - cron: "*/30 14-23 * * 6,0"
+    - cron: "*/30 19-23 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Optional YYYYMMDD date override"
+        required: false
+        type: string
+      match_id:
+        description: "Optional ESPN event ID override"
+        required: false
+        type: string
+      dry_run:
+        description: "Run in dry-run mode (no Gemini/X calls)"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: epl-var-autopilot
+  cancel-in-progress: false
+
+jobs:
+  audit-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install system deps (ffmpeg & DejaVu fonts)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run post-match EPL VAR pipeline
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
+          ENABLE_X_POST: ${{ vars.ENABLE_X_POST || 'false' }}
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
+          X_POST_LINK_IN_REPLY: ${{ vars.X_POST_LINK_IN_REPLY || 'false' }}
+          SITE_BASE_URL: ${{ vars.SITE_BASE_URL || '' }}
+          MAX_MATCHES_PER_RUN: ${{ vars.MAX_MATCHES_PER_RUN || '4' }}
+          LOOKBACK_HOURS: ${{ vars.LOOKBACK_HOURS || '36' }}
+        run: |
+          ARGS=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
+          if [ -n "${{ inputs.date }}" ]; then ARGS="$ARGS --date ${{ inputs.date }}"; fi
+          if [ -n "${{ inputs.match_id }}" ]; then ARGS="$ARGS --match-id ${{ inputs.match_id }}"; fi
+          python -m src.run $ARGS
+
+      - name: Commit updated archive & processed log
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          git config user.name "epl-var-autopilot[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/processed.json site/
+          if git diff --cached --quiet; then
+            echo "No new match outputs to commit."
+          else
+            git commit -m "chore: publish post-match EPL VAR audit(s)"
+            git push
+          fi
+
+  deploy-pages:
+    needs: audit-and-publish
+    if: ${{ inputs.dry_run != true && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
