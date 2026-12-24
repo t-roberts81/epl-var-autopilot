@@ -40,10 +40,10 @@ class Settings:
     lookback_hours: int = int(os.getenv("LOOKBACK_HOURS", "36"))
     max_matches_per_run: int = int(os.getenv("MAX_MATCHES_PER_RUN", "4"))
 
-    host_voice: str = os.getenv("HOST_VOICE", "en-US-AndrewNeural").strip()
+    host_voice: str = os.getenv("HOST_VOICE", "en-US-AndrewMultilingualNeural").strip()
     commentator_voice: str = os.getenv("COMMENTATOR_VOICE", "en-IE-ConnorNeural").strip()
-    commentator_pitch: str = os.getenv("COMMENTATOR_PITCH", "-8Hz").strip()
-    commentator_rate: str = os.getenv("COMMENTATOR_RATE", "+5%").strip()
+    commentator_pitch: str = os.getenv("COMMENTATOR_PITCH", "+0Hz").strip()
+    commentator_rate: str = os.getenv("COMMENTATOR_RATE", "+0%").strip()
 
     @property
     def x_credentials_ready(self) -> bool:

@@ -1,53 +1,53 @@
 {
-  "total_duration": 56.088,
+  "total_duration": 60.912,
   "turns": [
     {
       "idx": 0,
       "speaker": "HOST",
       "text": "Welcome back to the VAR review desk. Let us examine the major officiating talking points from the two-two draw between Arsenal and Manchester City.",
-      "duration": 8.424,
+      "duration": 9.12,
       "start": 0.0,
-      "end": 8.424
+      "end": 9.12
     },
     {
       "idx": 1,
       "speaker": "COMMENTATOR",
       "text": "Listen to me now, the referee on the grass missed it in real time through a forest of bodies, but the fella sitting in the quiet room with twenty screens? No excuse on God's green earth for missing that foul on Donnarumma before Timber put it in the back of the auld onion bag.",
-      "duration": 14.952,
-      "start": 8.664,
-      "end": 23.616
+      "duration": 15.72,
+      "start": 9.36,
+      "end": 25.08
     },
     {
       "idx": 2,
       "speaker": "HOST",
       "text": "And what about that dramatic late penalty appeal in the ninetieth minute when the ball struck Viktor Gy\u00f6keres on the arm?",
-      "duration": 5.64,
-      "start": 23.855999999999998,
-      "end": 29.496
+      "duration": 6.744,
+      "start": 25.319999999999997,
+      "end": 32.06399999999999
     },
     {
       "idx": 3,
       "speaker": "COMMENTATOR",
       "text": "Come off it! He has made himself twice as wide as he has any right to be, sticking that arm out on a goal-bound header. Over in the Champions League, they would have pointed to the spot before the ball even stopped rolling.",
-      "duration": 13.008,
-      "start": 29.735999999999997,
-      "end": 42.744
+      "duration": 13.656,
+      "start": 32.303999999999995,
+      "end": 45.959999999999994
     },
     {
       "idx": 4,
       "speaker": "HOST",
       "text": "The independent panel certainly agreed, classifying both incidents as missed interventions by the video assistant referee.",
-      "duration": 6.936,
-      "start": 42.984,
-      "end": 49.92
+      "duration": 8.232,
+      "start": 46.199999999999996,
+      "end": 54.431999999999995
     },
     {
       "idx": 5,
       "speaker": "COMMENTATOR",
       "text": "Open and shut, no doubt about it. You don't need a degree in physics to see that one.",
-      "duration": 5.928,
-      "start": 50.160000000000004,
-      "end": 56.088
+      "duration": 6.216,
+      "start": 54.672,
+      "end": 60.888
     }
   ]
 }

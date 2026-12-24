@@ -256,15 +256,15 @@ async def _synth_turns(turns: list[dict[str, str]], seg_dir: Path, settings: Set
         seg_path = seg_dir / f"turn_{idx:02d}_{spk.lower()}.mp3"
         if spk == "HOST":
             candidates = [
-                (settings.host_voice, "+4%", "+0Hz"),
-                ("en-US-BrianNeural", "+4%", "+0Hz"),
-                ("en-GB-OliverNeural", "+3%", "+0Hz"),
+                (settings.host_voice, "+0%", "+0Hz"),
+                ("en-US-AndrewNeural", "+0%", "+0Hz"),
+                ("en-US-BrianMultilingualNeural", "+0%", "+0Hz"),
             ]
         else:
             candidates = [
                 (settings.commentator_voice, settings.commentator_rate, settings.commentator_pitch),
-                ("en-GB-OliverNeural", "+4%", "-6Hz"),
-                ("en-US-GuyNeural", "+4%", "-4Hz"),
+                ("en-GB-OliverNeural", "+0%", "+0Hz"),
+                ("en-US-RogerNeural", "+0%", "+0Hz"),
             ]
         await _save_with_retry(text, candidates, seg_path)
         dur = _ffprobe_duration(seg_path)
@@ -273,13 +273,24 @@ async def _synth_turns(turns: list[dict[str, str]], seg_dir: Path, settings: Set
     return meta
 
 
+BROADCAST_EQ = (
+    "highpass=f=80,"
+    "equalizer=f=160:t=q:w=1.2:g=2.0,"
+    "equalizer=f=4200:t=q:w=1.5:g=-1.8,"
+    "equalizer=f=9500:t=q:w=1.2:g=1.2,"
+    "acompressor=threshold=-20dB:ratio=2.5:attack=15:release=180:makeup=2dB"
+)
+
+
 def _concat_audio(meta: list[dict[str, Any]], audio_out: Path) -> float:
+    raw_wav = audio_out.parent / "_master_raw.wav"
     inputs: list[str] = []
     filter_parts: list[str] = []
     n = len(meta)
     for i, item in enumerate(meta):
         inputs += ["-i", item["path"]]
-        filter_parts.append(f"[{i}:a]aformat=sample_rates=48000:channel_layouts=stereo[a{i}]")
+        # Apply gentle room/broadcast polish cleanly per turn at 48kHz stereo
+        filter_parts.append(f"[{i}:a]aformat=sample_rates=48000:channel_layouts=stereo,{BROADCAST_EQ}[a{i}]")
         if i < n - 1:
             filter_parts.append(f"aevalsrc=0:c=stereo:s=48000:d={GAP_MS/1000.0:.3f}[s{i}]")
     order = []
@@ -287,24 +298,71 @@ def _concat_audio(meta: list[dict[str, Any]], audio_out: Path) -> float:
         order.append(f"[a{i}]")
         if i < n - 1:
             order.append(f"[s{i}]")
-    filter_str = (
-        ";".join(filter_parts)
-        + ";"
-        + "".join(order)
-        + f"concat=n={2*n - 1}:v=0:a=1,loudnorm=I=-16:TP=-1.5:LRA=11[out]"
+    filter_str = ";".join(filter_parts) + ";" + "".join(order) + f"concat=n={2*n - 1}:v=0:a=1[out]"
+
+    # Step A: concat into lossless PCM WAV
+    subprocess.check_call(
+        ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error"]
+        + inputs
+        + ["-filter_complex", filter_str, "-map", "[out]", "-c:a", "pcm_s16le", str(raw_wav)]
     )
-    cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error"] + inputs + [
-        "-filter_complex",
-        filter_str,
-        "-map",
-        "[out]",
-        "-c:a",
-        "libmp3lame",
-        "-b:a",
-        "128k",
-        str(audio_out),
-    ]
-    subprocess.check_call(cmd)
+
+    # Step B: two-pass loudnorm (eliminates single-pass volume pumping)
+    probe = subprocess.run(
+        [
+            "ffmpeg",
+            "-hide_banner",
+            "-i",
+            str(raw_wav),
+            "-af",
+            "loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json",
+            "-f",
+            "null",
+            "-",
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    stderr = probe.stderr
+    json_start = stderr.rfind("{")
+    json_end = stderr.rfind("}") + 1
+    if json_start != -1 and json_end > json_start:
+        stats = json.loads(stderr[json_start:json_end])
+        norm_filter = (
+            "loudnorm=I=-16:TP=-1.5:LRA=11:linear=true"
+            f":measured_I={stats['input_i']}"
+            f":measured_LRA={stats['input_lra']}"
+            f":measured_TP={stats['input_tp']}"
+            f":measured_thresh={stats['input_thresh']}"
+            f":offset={stats['target_offset']}"
+        )
+    else:
+        norm_filter = "loudnorm=I=-16:TP=-1.5:LRA=11"
+
+    subprocess.check_call(
+        [
+            "ffmpeg",
+            "-y",
+            "-hide_banner",
+            "-loglevel",
+            "error",
+            "-i",
+            str(raw_wav),
+            "-af",
+            norm_filter,
+            "-ar",
+            "48000",
+            "-ac",
+            "2",
+            "-c:a",
+            "libmp3lame",
+            "-b:a",
+            "192k",
+            str(audio_out),
+        ]
+    )
+    raw_wav.unlink(missing_ok=True)
     total_dur = _ffprobe_duration(audio_out)
 
     cursor = 0.0
@@ -371,9 +429,11 @@ def _render_video(meta: list[dict[str, Any]], data: dict[str, Any], audio_path: 
         "-c:a",
         "aac",
         "-ac",
-        "1",
+        "2",
+        "-ar",
+        "48000",
         "-b:a",
-        "96k",
+        "192k",
         "-movflags",
         "+faststart",
         "-shortest",
